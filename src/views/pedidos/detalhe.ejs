@@ -1,0 +1,113 @@
+<%- include('../partials/cabecalho') %>
+<% const souDono = usuario.perfil === 'cliente' && pedido.cliente && usuario.clienteId === pedido.cliente._id.toString(); %>
+<section class="cartao">
+  <h1>Pedido de aluguel <%- include('../partials/status', { status: pedido.status }) %></h1>
+  <dl class="dados">
+    <dt>Código</dt><dd><%= pedido._id %></dd>
+    <dt>Cliente</dt>
+    <dd><a href="/clientes/<%= pedido.cliente._id %>"><%= pedido.cliente.nome %></a>
+        (renda total: <%= formatarMoeda(pedido.cliente.rendaTotal) %>)</dd>
+    <dt>Automóvel</dt>
+    <dd>
+      <% if (pedido.automovel) { %>
+        <%= pedido.automovel.marca %> <%= pedido.automovel.modelo %> <%= pedido.automovel.ano %> ·
+        placa <%= pedido.automovel.placa %> ·
+        proprietário: <%= pedido.automovel.proprietario ? pedido.automovel.proprietario.nome : '-' %>
+        (<%= pedido.automovel.proprietarioTipo %>)
+      <% } else { %>-<% } %>
+    </dd>
+    <dt>Período</dt><dd><%= formatarData(pedido.dataInicio) %> a <%= formatarData(pedido.dataFim) %></dd>
+    <dt>Criado em</dt><dd><%= formatarDataHora(pedido.createdAt) %></dd>
+    <dt>Agente responsável</dt><dd><%= pedido.agente ? pedido.agente.nome : 'Ainda não avaliado' %></dd>
+  </dl>
+
+  <%# Ações do CLIENTE dono do pedido (as regras ficam nos métodos do Model). %>
+  <% if (souDono) { %>
+    <div class="acoes">
+      <% if (pedido.podeSerEditado()) { %>
+        <a class="botao" href="/pedidos/<%= pedido._id %>/editar">Editar</a>
+      <% } %>
+      <% if (pedido.podeEntrarEmExecucao()) { %>
+        <form action="/pedidos/<%= pedido._id %>/confirmar" method="POST" class="inline">
+          <button class="botao">Confirmar e iniciar contrato</button>
+        </form>
+      <% } %>
+      <% if (pedido.podeSerCancelado()) { %>
+        <form action="/pedidos/<%= pedido._id %>/cancelar" method="POST" class="inline"
+              onsubmit="return confirm('Cancelar este pedido?')">
+          <button class="botao perigo">Cancelar pedido</button>
+        </form>
+      <% } %>
+    </div>
+  <% } %>
+</section>
+
+<section class="cartao">
+  <h2>Avaliação financeira</h2>
+  <% if (pedido.avaliacao && pedido.avaliacao.parecer) { %>
+    <dl class="dados">
+      <dt>Agente</dt><dd><%= pedido.avaliacao.agente ? pedido.avaliacao.agente.nome : '(agente removido)' %></dd>
+      <dt>Data da análise</dt><dd><%= formatarDataHora(pedido.avaliacao.data) %></dd>
+      <dt>Parecer</dt><dd><%- include('../partials/status', { status: pedido.avaliacao.parecer }) %></dd>
+      <dt>Observação</dt><dd><%= pedido.avaliacao.observacao %></dd>
+    </dl>
+  <% } else if (usuario.perfil === 'agente' && pedido.podeSerAvaliado()) { %>
+    <form action="/pedidos/<%= pedido._id %>/avaliar" method="POST">
+      <label>Parecer
+        <select name="parecer" required>
+          <option value="">Selecione...</option>
+          <option value="APROVADO">Aprovado</option>
+          <option value="REPROVADO">Reprovado</option>
+        </select>
+      </label>
+      <label>Observação / justificativa <textarea name="observacao" rows="3" required></textarea></label>
+      <button class="botao">Registrar avaliação</button>
+    </form>
+  <% } else { %>
+    <p><%= pedido.status === 'CANCELADO' ? 'Pedido cancelado: não pode mais ser avaliado.' : 'Aguardando avaliação de um agente.' %></p>
+  <% } %>
+</section>
+
+<section class="cartao">
+  <h2>Contrato de crédito</h2>
+  <% if (contrato) { %>
+    <dl class="dados">
+      <dt>Banco</dt><dd><%= contrato.banco ? contrato.banco.nome : '-' %></dd>
+      <dt>Valor financiado</dt><dd><%= formatarMoeda(contrato.valorFinanciado) %></dd>
+      <dt>Prazo</dt><dd><%= contrato.prazoMeses %> meses</dd>
+      <dt>Juros</dt><dd><%= contrato.taxaJurosMensal %>% ao mês</dd>
+      <dt>Parcela estimada</dt><dd><%= formatarMoeda(contrato.valorParcela) %></dd>
+      <dt>Situação</dt><dd><%= contrato.situacao %></dd>
+      <dt>Concedido em</dt><dd><%= formatarDataHora(contrato.dataConcessao) %></dd>
+    </dl>
+    <% if (usuario.perfil === 'agente' && contrato.banco && usuario.agenteId === contrato.banco._id.toString()) { %>
+      <div class="acoes">
+        <a class="botao" href="/contratos/<%= contrato._id %>/editar">Editar contrato</a>
+        <form action="/contratos/<%= contrato._id %>/excluir" method="POST" class="inline"
+              onsubmit="return confirm('Excluir este contrato?')">
+          <button class="botao perigo">Excluir contrato</button>
+        </form>
+      </div>
+    <% } %>
+  <% } else { %>
+    <p>Este pedido não possui contrato de crédito (é opcional).</p>
+    <% if (usuario.tipoAgente === 'BANCO' && ['APROVADO', 'CONTRATO_EM_EXECUCAO'].includes(pedido.status)) { %>
+      <a class="botao" href="/contratos/novo?pedido=<%= pedido._id %>">Conceder contrato de crédito</a>
+    <% } %>
+  <% } %>
+</section>
+
+<section class="cartao">
+  <h2>Histórico do pedido</h2>
+  <table>
+    <tr><th>Data</th><th>Status</th><th>Descrição</th></tr>
+    <% pedido.historico.forEach(h => { %>
+      <tr>
+        <td><%= formatarDataHora(h.data) %></td>
+        <td><%- include('../partials/status', { status: h.status }) %></td>
+        <td><%= h.descricao %></td>
+      </tr>
+    <% }) %>
+  </table>
+</section>
+<%- include('../partials/rodape') %>

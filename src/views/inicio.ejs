@@ -1,0 +1,39 @@
+<%- include('partials/cabecalho') %>
+<h1>Olá, <%= usuario.nome %>!</h1>
+
+<% if (usuario.perfil === 'cliente') { %>
+  <div class="acoes">
+    <a class="botao" href="/pedidos/novo">+ Novo pedido de aluguel</a>
+    <a class="botao secundario" href="/automoveis">Ver automóveis</a>
+  </div>
+
+  <h2>Meus últimos pedidos</h2>
+  <% if (meusPedidos.length === 0) { %>
+    <p>Você ainda não fez nenhum pedido.</p>
+  <% } else { %>
+    <table>
+      <tr><th>Automóvel</th><th>Período</th><th>Status</th><th></th></tr>
+      <% meusPedidos.forEach(p => { %>
+        <tr>
+          <td><%= p.automovel ? p.automovel.marca + ' ' + p.automovel.modelo : '-' %></td>
+          <td><%= formatarData(p.dataInicio) %> a <%= formatarData(p.dataFim) %></td>
+          <td><%- include('partials/status', { status: p.status }) %></td>
+          <td><a href="/pedidos/<%= p._id %>">Ver</a></td>
+        </tr>
+      <% }) %>
+    </table>
+  <% } %>
+<% } else { %>
+  <div class="painel">
+    <a class="indicador" href="/pedidos?status=EM_ANALISE"><strong><%= pendentes %></strong>pedidos aguardando análise</a>
+    <a class="indicador" href="/pedidos?status="><strong><%= avaliadosPorMim %></strong>pedidos avaliados por mim</a>
+    <% if (usuario.tipoAgente === 'BANCO') { %>
+      <a class="indicador" href="/contratos"><strong><%= meusContratos %></strong>contratos de crédito concedidos</a>
+    <% } %>
+  </div>
+  <div class="acoes">
+    <a class="botao" href="/pedidos">Analisar pedidos pendentes</a>
+    <a class="botao secundario" href="/automoveis/novo">+ Cadastrar automóvel</a>
+  </div>
+<% } %>
+<%- include('partials/rodape') %>

@@ -1,0 +1,14 @@
+<%- include('../partials/cabecalho') %>
+<section class="cartao estreito">
+  <h1>Entrar</h1>
+  <form action="/login" method="POST">
+    <label>E-mail <input type="email" name="email" value="<%= locals.email || '' %>" required autofocus></label>
+    <label>Senha <input type="password" name="senha" required></label>
+    <button type="submit" class="botao">Entrar</button>
+  </form>
+  <p>Ainda não tem cadastro?
+    <a href="/registrar/cliente">Sou cliente</a> ·
+    <a href="/registrar/agente">Sou agente (empresa/banco)</a>
+  </p>
+</section>
+<%- include('../partials/rodape') %>

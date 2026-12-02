@@ -1,0 +1,24 @@
+<%- include('../partials/cabecalho') %>
+<h1>Clientes</h1>
+<form method="GET" action="/clientes" class="busca">
+  <input name="busca" value="<%= busca %>" placeholder="Buscar por nome ou CPF">
+  <button class="botao secundario">Buscar</button>
+</form>
+
+<% if (clientes.length === 0) { %>
+  <p>Nenhum cliente encontrado.</p>
+<% } else { %>
+  <table>
+    <tr><th>Nome</th><th>CPF</th><th>Profissão</th><th>Renda total</th><th></th></tr>
+    <% clientes.forEach(c => { %>
+      <tr>
+        <td><%= c.nome %></td>
+        <td><%= formatarCpf(c.cpf) %></td>
+        <td><%= c.profissao %></td>
+        <td><%= formatarMoeda(c.rendaTotal) %></td>
+        <td><a href="/clientes/<%= c._id %>">Ver</a></td>
+      </tr>
+    <% }) %>
+  </table>
+<% } %>
+<%- include('../partials/rodape') %>

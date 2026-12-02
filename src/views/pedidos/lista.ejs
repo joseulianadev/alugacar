@@ -1,0 +1,39 @@
+<%- include('../partials/cabecalho') %>
+<h1><%= usuario.perfil === 'cliente' ? 'Meus pedidos de aluguel' : 'Pedidos de aluguel' %></h1>
+
+<% if (usuario.perfil === 'cliente') { %>
+  <div class="acoes"><a class="botao" href="/pedidos/novo">+ Novo pedido</a></div>
+<% } else { %>
+  <%# Filtro por status (agente). Padrão: pedidos pendentes (em análise). %>
+  <form method="GET" action="/pedidos" class="busca">
+    <select name="status">
+      <option value="">Todos os status</option>
+      <% Object.keys(rotuloStatus).forEach(s => { %>
+        <option value="<%= s %>" <%= statusFiltro === s ? 'selected' : '' %>><%= rotuloStatus[s] %></option>
+      <% }) %>
+    </select>
+    <button class="botao secundario">Filtrar</button>
+  </form>
+<% } %>
+
+<% if (pedidos.length === 0) { %>
+  <p>Nenhum pedido encontrado.</p>
+<% } else { %>
+  <table>
+    <tr>
+      <% if (usuario.perfil === 'agente') { %><th>Cliente</th><% } %>
+      <th>Automóvel</th><th>Período</th><th>Criado em</th><th>Status</th><th></th>
+    </tr>
+    <% pedidos.forEach(p => { %>
+      <tr>
+        <% if (usuario.perfil === 'agente') { %><td><%= p.cliente ? p.cliente.nome : '-' %></td><% } %>
+        <td><%= p.automovel ? p.automovel.marca + ' ' + p.automovel.modelo + ' (' + p.automovel.placa + ')' : '-' %></td>
+        <td><%= formatarData(p.dataInicio) %> a <%= formatarData(p.dataFim) %></td>
+        <td><%= formatarDataHora(p.createdAt) %></td>
+        <td><%- include('../partials/status', { status: p.status }) %></td>
+        <td><a href="/pedidos/<%= p._id %>"><%= usuario.perfil === 'agente' && p.status === 'EM_ANALISE' ? 'Avaliar' : 'Ver' %></a></td>
+      </tr>
+    <% }) %>
+  </table>
+<% } %>
+<%- include('../partials/rodape') %>

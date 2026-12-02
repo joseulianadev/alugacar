@@ -1,0 +1,30 @@
+<%- include('../partials/cabecalho') %>
+<% const d = dados || {}; const editando = !!d._id; %>
+<section class="cartao">
+  <h1><%= titulo %></h1>
+  <p>
+    Pedido de <strong><%= pedido.cliente.nome %></strong> ·
+    <%= pedido.automovel ? pedido.automovel.marca + ' ' + pedido.automovel.modelo : '' %> ·
+    <%= formatarData(pedido.dataInicio) %> a <%= formatarData(pedido.dataFim) %>
+  </p>
+  <form action="<%= editando ? '/contratos/' + d._id + '/editar' : '/contratos' %>" method="POST">
+    <input type="hidden" name="pedido" value="<%= pedido._id %>">
+    <div class="linha">
+      <label>Valor financiado (R$) <input type="number" step="0.01" min="1" name="valorFinanciado" value="<%= d.valorFinanciado || '' %>" required></label>
+      <label>Prazo (meses) <input type="number" min="1" max="120" name="prazoMeses" value="<%= d.prazoMeses || '' %>" required></label>
+      <label>Juros ao mês (%) <input type="number" step="0.01" min="0" name="taxaJurosMensal" value="<%= d.taxaJurosMensal ?? '' %>"></label>
+    </div>
+    <% if (editando) { %>
+      <label>Situação do crédito
+        <select name="situacao">
+          <% ['ATIVO', 'QUITADO', 'CANCELADO'].forEach(s => { %>
+            <option value="<%= s %>" <%= d.situacao === s ? 'selected' : '' %>><%= s %></option>
+          <% }) %>
+        </select>
+      </label>
+    <% } %>
+    <button type="submit" class="botao">Salvar</button>
+    <a href="/pedidos/<%= pedido._id %>">Cancelar</a>
+  </form>
+</section>
+<%- include('../partials/rodape') %>

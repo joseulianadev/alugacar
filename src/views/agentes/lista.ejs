@@ -1,0 +1,23 @@
+<%- include('../partials/cabecalho') %>
+<h1>Agentes</h1>
+<form method="GET" action="/agentes" class="busca">
+  <select name="tipo">
+    <option value="">Todos os tipos</option>
+    <option value="EMPRESA" <%= tipo === 'EMPRESA' ? 'selected' : '' %>>Empresas</option>
+    <option value="BANCO" <%= tipo === 'BANCO' ? 'selected' : '' %>>Bancos</option>
+  </select>
+  <button class="botao secundario">Filtrar</button>
+</form>
+<table>
+  <tr><th>Nome</th><th>CNPJ</th><th>Tipo</th><th>Endereço</th><th></th></tr>
+  <% agentes.forEach(a => { %>
+    <tr>
+      <td><%= a.nome %></td>
+      <td><%= formatarCnpj(a.cnpj) %></td>
+      <td><%= a.tipo === 'BANCO' ? 'Banco' : 'Empresa' %></td>
+      <td><%= a.endereco %></td>
+      <td><a href="/agentes/<%= a._id %>">Ver</a></td>
+    </tr>
+  <% }) %>
+</table>
+<%- include('../partials/rodape') %>

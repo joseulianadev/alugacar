@@ -1,0 +1,24 @@
+<%- include('../partials/cabecalho') %>
+<h1>Contratos de crédito</h1>
+<% if (usuario.tipoAgente === 'BANCO') { %>
+  <p>Para conceder um contrato, abra um pedido <strong>aprovado</strong> e clique em "Conceder contrato de crédito".</p>
+<% } %>
+<% if (contratos.length === 0) { %>
+  <p>Nenhum contrato encontrado.</p>
+<% } else { %>
+  <table>
+    <tr><th>Cliente</th><th>Automóvel</th><th>Banco</th><th>Valor</th><th>Prazo</th><th>Situação</th><th></th></tr>
+    <% contratos.forEach(c => { %>
+      <tr>
+        <td><%= c.pedido && c.pedido.cliente ? c.pedido.cliente.nome : '-' %></td>
+        <td><%= c.pedido && c.pedido.automovel ? c.pedido.automovel.marca + ' ' + c.pedido.automovel.modelo : '-' %></td>
+        <td><%= c.banco ? c.banco.nome : '-' %></td>
+        <td><%= formatarMoeda(c.valorFinanciado) %></td>
+        <td><%= c.prazoMeses %> meses</td>
+        <td><%= c.situacao %></td>
+        <td><% if (c.pedido) { %><a href="/pedidos/<%= c.pedido._id %>">Ver pedido</a><% } %></td>
+      </tr>
+    <% }) %>
+  </table>
+<% } %>
+<%- include('../partials/rodape') %>

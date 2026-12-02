@@ -1,0 +1,60 @@
+/* Estilo simples e limpo do AlugaCar */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #f4f6f9; color: #1f2933; }
+a { color: #1d4ed8; }
+
+.topo { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; padding: .8rem 1.5rem; background: #1e293b; color: #fff; }
+.topo a { color: #e2e8f0; text-decoration: none; }
+.topo a:hover { color: #fff; text-decoration: underline; }
+.logo { font-weight: 700; font-size: 1.3rem; color: #fff !important; }
+.topo nav { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; flex: 1; }
+.quem { font-size: .85rem; color: #94a3b8; }
+
+.conteudo { max-width: 1050px; margin: 1.5rem auto; padding: 0 1rem; }
+.rodape { text-align: center; color: #64748b; font-size: .8rem; padding: 2rem 1rem; }
+
+.cartao { background: #fff; border-radius: 10px; padding: 1.5rem; margin-bottom: 1.2rem; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.cartao.estreito { max-width: 420px; margin: 2rem auto; }
+
+h1 { margin-top: 0; }
+label { display: block; margin-bottom: .8rem; font-weight: 600; font-size: .9rem; flex: 1; }
+input, select, textarea { display: block; width: 100%; padding: .55rem .7rem; margin-top: .25rem; border: 1px solid #cbd5e1; border-radius: 6px; font: inherit; font-weight: 400; }
+fieldset { border: 1px solid #e2e8f0; border-radius: 8px; margin: 0 0 1rem; padding: 1rem; }
+legend { font-weight: 700; padding: 0 .4rem; }
+.linha { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+.botao { display: inline-block; background: #1d4ed8; color: #fff; border: 0; border-radius: 6px; padding: .55rem 1rem; font: inherit; font-weight: 600; cursor: pointer; text-decoration: none; }
+.botao:hover { background: #1e40af; }
+.botao.secundario { background: #e2e8f0; color: #1f2933; }
+.botao.perigo { background: #dc2626; }
+.botao-link { background: none; border: 0; padding: 0; color: #e2e8f0; cursor: pointer; font: inherit; }
+td .botao-link { color: #1d4ed8; text-decoration: underline; }
+.botao-link.perigo, td .botao-link.perigo { color: #dc2626; }
+.inline { display: inline; }
+.acoes { display: flex; gap: .7rem; flex-wrap: wrap; align-items: center; margin: 1rem 0; }
+.busca { display: flex; gap: .5rem; margin-bottom: 1rem; max-width: 500px; }
+.busca input, .busca select { margin: 0; }
+
+table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+th, td { padding: .6rem .8rem; text-align: left; border-bottom: 1px solid #edf2f7; font-size: .92rem; }
+th { background: #f1f5f9; }
+tr.total td { font-weight: 700; }
+
+.dados { display: grid; grid-template-columns: 180px 1fr; gap: .4rem 1rem; }
+.dados dt { font-weight: 600; color: #475569; }
+.dados dd { margin: 0; }
+
+.alerta { padding: .8rem 1rem; border-radius: 6px; margin-bottom: 1rem; }
+.alerta.sucesso { background: #dcfce7; color: #166534; }
+.alerta.erro { background: #fee2e2; color: #991b1b; }
+
+.status { display: inline-block; padding: .15rem .6rem; border-radius: 999px; font-size: .8rem; font-weight: 700; vertical-align: middle; }
+.status-EM_ANALISE { background: #fef9c3; color: #854d0e; }
+.status-APROVADO { background: #dcfce7; color: #166534; }
+.status-REPROVADO { background: #fee2e2; color: #991b1b; }
+.status-CANCELADO { background: #e2e8f0; color: #475569; }
+.status-CONTRATO_EM_EXECUCAO { background: #dbeafe; color: #1e40af; }
+
+.painel { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.indicador { flex: 1; min-width: 200px; background: #fff; border-radius: 10px; padding: 1.2rem; text-decoration: none; color: #475569; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.indicador strong { display: block; font-size: 2rem; color: #1d4ed8; }

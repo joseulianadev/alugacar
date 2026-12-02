@@ -1,0 +1,17 @@
+<%- include('../partials/cabecalho') %>
+<section class="cartao">
+  <h1>Cadastro de cliente</h1>
+  <form action="/registrar/cliente" method="POST">
+    <fieldset>
+      <legend>Acesso</legend>
+      <div class="linha">
+        <label>E-mail <input type="email" name="email" value="<%= dados.email || '' %>" required></label>
+        <label>Senha (mín. 6) <input type="password" name="senha" minlength="6" required></label>
+      </div>
+    </fieldset>
+    <%- include('../partials/campos-cliente') %>
+    <button type="submit" class="botao">Cadastrar</button>
+  </form>
+  <p>Já tem conta? <a href="/login">Entrar</a></p>
+</section>
+<%- include('../partials/rodape') %>

@@ -1,0 +1,22 @@
+<%- include('../partials/cabecalho') %>
+<section class="cartao">
+  <h1><%= agente.nome %></h1>
+  <dl class="dados">
+    <dt>Tipo</dt><dd><%= agente.tipo === 'BANCO' ? 'Banco' : 'Empresa' %></dd>
+    <dt>CNPJ</dt><dd><%= formatarCnpj(agente.cnpj) %></dd>
+    <dt>Endereço</dt><dd><%= agente.endereco %></dd>
+    <dt>Telefone</dt><dd><%= agente.telefone || '-' %></dd>
+    <dt>E-mail</dt><dd><%= email || '-' %></dd>
+    <dt>Pedidos avaliados</dt><dd><%= totalAvaliacoes %></dd>
+  </dl>
+  <% if (usuario.perfil === 'agente' && usuario.agenteId === agente._id.toString()) { %>
+    <div class="acoes">
+      <a class="botao" href="/agentes/<%= agente._id %>/editar">Editar cadastro</a>
+      <form action="/agentes/<%= agente._id %>/excluir" method="POST" class="inline"
+            onsubmit="return confirm('Tem certeza que deseja excluir sua conta?')">
+        <button class="botao perigo">Excluir minha conta</button>
+      </form>
+    </div>
+  <% } %>
+</section>
+<%- include('../partials/rodape') %>

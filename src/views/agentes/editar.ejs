@@ -1,0 +1,10 @@
+<%- include('../partials/cabecalho') %>
+<section class="cartao">
+  <h1>Editar meu cadastro</h1>
+  <form action="/agentes/<%= dados._id %>/editar" method="POST">
+    <%- include('../partials/campos-agente') %>
+    <button type="submit" class="botao">Salvar</button>
+    <a href="/agentes/<%= dados._id %>">Cancelar</a>
+  </form>
+</section>
+<%- include('../partials/rodape') %>

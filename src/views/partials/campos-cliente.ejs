@@ -1,0 +1,24 @@
+<%# Campos do cliente, reaproveitados no cadastro e na edição. "d" são os dados atuais. %>
+<% const d = locals.dados || {}; const empregos = d.empregos || []; %>
+<label>Nome completo <input name="nome" value="<%= d.nome || '' %>" required></label>
+<div class="linha">
+  <label>CPF <input name="cpf" value="<%= d.cpf || '' %>" placeholder="000.000.000-00" required></label>
+  <label>RG <input name="rg" value="<%= d.rg || '' %>" required></label>
+</div>
+<label>Endereço <input name="endereco" value="<%= d.endereco || '' %>" required></label>
+<label>Profissão <input name="profissao" value="<%= d.profissao || '' %>" required></label>
+
+<fieldset>
+  <legend>Vínculos empregatícios (máximo 3)</legend>
+  <% for (let i = 0; i < 3; i++) { const e = empregos[i] || {}; %>
+    <div class="linha">
+      <label>Entidade empregadora <%= i + 1 %>
+        <input name="empregos[<%= i %>][entidade]" value="<%= e.entidade || '' %>">
+      </label>
+      <label>Rendimento (R$)
+        <input name="empregos[<%= i %>][rendimento]" type="number" step="0.01" min="0" value="<%= e.rendimento ?? '' %>">
+      </label>
+    </div>
+  <% } %>
+  <small>Deixe em branco as linhas que não usar.</small>
+</fieldset>

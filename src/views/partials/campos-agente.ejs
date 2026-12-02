@@ -1,0 +1,14 @@
+<% const d = locals.dados || {}; %>
+<label>Nome / Razão social <input name="nome" value="<%= d.nome || '' %>" required></label>
+<div class="linha">
+  <label>CNPJ <input name="cnpj" value="<%= d.cnpj || '' %>" placeholder="00.000.000/0000-00" required></label>
+  <label>Tipo
+    <select name="tipo" required>
+      <option value="">Selecione...</option>
+      <option value="EMPRESA" <%= d.tipo === 'EMPRESA' ? 'selected' : '' %>>Empresa</option>
+      <option value="BANCO" <%= d.tipo === 'BANCO' ? 'selected' : '' %>>Banco</option>
+    </select>
+  </label>
+</div>
+<label>Endereço <input name="endereco" value="<%= d.endereco || '' %>" required></label>
+<label>Telefone <input name="telefone" value="<%= d.telefone || '' %>"></label>

@@ -1,0 +1,34 @@
+<%- include('../partials/cabecalho') %>
+<% const d = dados || {}; const editando = !!d._id; %>
+<section class="cartao">
+  <h1><%= titulo %></h1>
+  <form action="<%= editando ? '/automoveis/' + d._id + '/editar' : '/automoveis' %>" method="POST">
+    <div class="linha">
+      <label>Marca <input name="marca" value="<%= d.marca || '' %>" required></label>
+      <label>Modelo <input name="modelo" value="<%= d.modelo || '' %>" required></label>
+    </div>
+    <div class="linha">
+      <label>Ano <input name="ano" type="number" value="<%= d.ano || '' %>" required></label>
+      <label>Placa <input name="placa" value="<%= d.placa || '' %>" required></label>
+      <label>Matrícula (RENAVAM) <input name="matricula" value="<%= d.matricula || '' %>" required></label>
+    </div>
+    <label>Proprietário atual
+      <select name="proprietario" required>
+        <option value="">Selecione...</option>
+        <optgroup label="Clientes">
+          <% clientes.forEach(c => { const v = 'Cliente:' + c._id; %>
+            <option value="<%= v %>" <%= d.proprietario === v ? 'selected' : '' %>><%= c.nome %></option>
+          <% }) %>
+        </optgroup>
+        <optgroup label="Empresas e bancos">
+          <% agentes.forEach(a => { const v = 'Agente:' + a._id; %>
+            <option value="<%= v %>" <%= d.proprietario === v ? 'selected' : '' %>><%= a.nome %> (<%= a.tipo %>)</option>
+          <% }) %>
+        </optgroup>
+      </select>
+    </label>
+    <button type="submit" class="botao">Salvar</button>
+    <a href="/automoveis">Cancelar</a>
+  </form>
+</section>
+<%- include('../partials/rodape') %>

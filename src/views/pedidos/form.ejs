@@ -1,0 +1,24 @@
+<%- include('../partials/cabecalho') %>
+<% const d = dados || {}; const editando = !!d._id; const autoSel = d.automovel ? String(d.automovel) : ''; %>
+<section class="cartao">
+  <h1><%= titulo %></h1>
+  <form action="<%= editando ? '/pedidos/' + d._id + '/editar' : '/pedidos' %>" method="POST">
+    <label>Automóvel
+      <select name="automovel" required>
+        <option value="">Selecione...</option>
+        <% automoveis.forEach(a => { %>
+          <option value="<%= a._id %>" <%= autoSel === String(a._id) ? 'selected' : '' %>>
+            <%= a.marca %> <%= a.modelo %> <%= a.ano %> - <%= a.placa %>
+          </option>
+        <% }) %>
+      </select>
+    </label>
+    <div class="linha">
+      <label>Data de início <input type="date" name="dataInicio" value="<%= dataParaInput(d.dataInicio) %>" required></label>
+      <label>Data de fim <input type="date" name="dataFim" value="<%= dataParaInput(d.dataFim) %>" required></label>
+    </div>
+    <button type="submit" class="botao"><%= editando ? 'Salvar alterações' : 'Enviar pedido para análise' %></button>
+    <a href="/pedidos">Cancelar</a>
+  </form>
+</section>
+<%- include('../partials/rodape') %>

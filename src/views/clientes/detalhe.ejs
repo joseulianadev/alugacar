@@ -1,0 +1,53 @@
+<%- include('../partials/cabecalho') %>
+<section class="cartao">
+  <h1><%= cliente.nome %></h1>
+  <dl class="dados">
+    <dt>E-mail</dt><dd><%= email || '-' %></dd>
+    <dt>CPF</dt><dd><%= formatarCpf(cliente.cpf) %></dd>
+    <dt>RG</dt><dd><%= cliente.rg %></dd>
+    <dt>Endereço</dt><dd><%= cliente.endereco %></dd>
+    <dt>Profissão</dt><dd><%= cliente.profissao %></dd>
+  </dl>
+
+  <h2>Vínculos empregatícios</h2>
+  <% if (cliente.empregos.length === 0) { %>
+    <p>Nenhum vínculo informado.</p>
+  <% } else { %>
+    <table>
+      <tr><th>Entidade empregadora</th><th>Rendimento</th></tr>
+      <% cliente.empregos.forEach(e => { %>
+        <tr><td><%= e.entidade %></td><td><%= formatarMoeda(e.rendimento) %></td></tr>
+      <% }) %>
+      <tr class="total"><td>Renda total</td><td><%= formatarMoeda(cliente.rendaTotal) %></td></tr>
+    </table>
+  <% } %>
+
+  <% if (usuario.perfil === 'cliente' && usuario.clienteId === cliente._id.toString()) { %>
+    <div class="acoes">
+      <a class="botao" href="/clientes/<%= cliente._id %>/editar">Editar cadastro</a>
+      <form action="/clientes/<%= cliente._id %>/excluir" method="POST" class="inline"
+            onsubmit="return confirm('Tem certeza que deseja excluir sua conta?')">
+        <button class="botao perigo">Excluir minha conta</button>
+      </form>
+    </div>
+  <% } %>
+</section>
+
+<h2>Pedidos de aluguel</h2>
+<% if (pedidos.length === 0) { %>
+  <p>Nenhum pedido.</p>
+<% } else { %>
+  <table>
+    <tr><th>Automóvel</th><th>Período</th><th>Criado em</th><th>Status</th><th></th></tr>
+    <% pedidos.forEach(p => { %>
+      <tr>
+        <td><%= p.automovel ? p.automovel.marca + ' ' + p.automovel.modelo : '-' %></td>
+        <td><%= formatarData(p.dataInicio) %> a <%= formatarData(p.dataFim) %></td>
+        <td><%= formatarDataHora(p.createdAt) %></td>
+        <td><%- include('../partials/status', { status: p.status }) %></td>
+        <td><a href="/pedidos/<%= p._id %>">Ver</a></td>
+      </tr>
+    <% }) %>
+  </table>
+<% } %>
+<%- include('../partials/rodape') %>
