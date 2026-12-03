@@ -213,6 +213,8 @@ Acesse **http://localhost:3000**.
 
 Os diagramas estão em **Mermaid**, que o GitHub mostra como imagem automaticamente.
 
+**Evolução dos modelos:** a primeira versão dos diagramas está em [docs/uml/historico](docs/uml/historico), e a comparação com a versão final, com o motivo de cada mudança, está em [docs/uml/EVOLUCAO.md](docs/uml/EVOLUCAO.md).
+
 ## 🎥 Demonstração
 
 ### 🌐 Aplicação Web
