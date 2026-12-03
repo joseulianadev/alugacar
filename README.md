@@ -226,6 +226,17 @@ Fluxo principal para demonstrar:
 4. Voltar como **ana@email.com** → ver o status *Aprovado*, a avaliação e o contrato → *Confirmar e iniciar contrato*.
 5. Testar a regra: cancelar um pedido e ver que ele não pode mais ser avaliado.
 
+**Telas do sistema** (dados do `npm run seed`):
+
+| | |
+|---|---|
+| **Login**<br>![Login](docs/img/01-login.png) | **Início do cliente**<br>![Início do cliente](docs/img/02-inicio-cliente.png) |
+| **Automóveis**<br>![Automóveis](docs/img/03-automoveis.png) | **Novo pedido (cliente)**<br>![Novo pedido](docs/img/04-novo-pedido.png) |
+| **Pedido criado: Em análise**<br>![Pedido em análise](docs/img/05-pedido-em-analise.png) | **Início do agente**<br>![Início do agente](docs/img/06-inicio-agente.png) |
+| **Pedidos pendentes (agente)**<br>![Pedidos pendentes](docs/img/07-pedidos-pendentes.png) | **Avaliação financeira**<br>![Avaliação financeira](docs/img/08-avaliacao-financeira.png) |
+| **Pedido aprovado**<br>![Pedido aprovado](docs/img/09-pedido-aprovado.png) | **Contrato de crédito (banco)**<br>![Contrato de crédito](docs/img/10-contrato-credito.png) |
+| **Contrato em execução, com avaliação, contrato e histórico**<br>![Contrato em execução](docs/img/11-contrato-em-execucao.png) | **Regra de perfil: cliente tentando listar clientes**<br>![Acesso negado](docs/img/12-acesso-negado.png) |
+
 ## ✅ Funcionalidades implementadas e pendências
 
 **Implementado:** autenticação JWT com perfis, CRUD de clientes, agentes, automóveis e contratos de crédito, pedidos (criar, consultar, editar, cancelar, confirmar), avaliação financeira, histórico de status, todas as regras de negócio mínimas e dados de exemplo.
