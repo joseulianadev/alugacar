@@ -1,0 +1,5 @@
+node_modules/
+.env
+*.log
+GUIA-DE-ESTUDO.md
+GUIA-COMPLETO-ALUGACAR.pdf

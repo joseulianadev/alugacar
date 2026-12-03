@@ -247,7 +247,7 @@ Fluxo principal para demonstrar:
 
 | Nome | GitHub |
 |---|---|
-| _Seu nome_ | _seu-usuario_ |
+| Jose Uliana | [@joseulianadev](https://github.com/joseulianadev) |
 
 ## 📄 Licença
 
