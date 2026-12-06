@@ -1,11 +1,28 @@
 ---
 
-# 🏷 AlugaCar – Sistema Web de Aluguel de Automóveis 👨💻
+# AlugaCar – Sistema Web de Aluguel de Automóveis
 
 > [!NOTE]
 > Sistema web para gestão de pedidos de aluguel de automóveis: clientes se cadastram e pedem o aluguel de um carro; agentes (empresas e bancos) fazem a análise financeira e aprovam ou reprovam; bancos podem conceder um contrato de crédito ao pedido.
 
-## 🚧 Status do Projeto
+<table>
+  <tr>
+    <td width="800px">
+      <div align="justify">
+        O <b>AlugaCar</b> reúne em um só lugar todo o caminho de um aluguel de carro: o <i>cliente</i> faz o pedido, o <i>agente</i> (locadora ou banco) analisa a situação financeira e dá o parecer, e o <i>banco</i> pode conceder um <b>contrato de crédito</b> para o aluguel. Cada perfil só vê e faz o que pode, e todas as mudanças de status ficam registradas no histórico do pedido. O sistema foi feito em <b>Node.js</b>, <b>Express</b> e <b>MongoDB</b>, seguindo a arquitetura <b>MVC</b>.
+      </div>
+    </td>
+    <td>
+      <div>
+        <img src="docs/img/logo.svg" alt="Logo do AlugaCar" width="120px"/>
+      </div>
+    </td>
+  </tr>
+</table>
+
+---
+
+## Status do Projeto
 
 ![Node.js](https://img.shields.io/badge/Node.js-24-339933?style=for-the-badge&logo=node.js&logoColor=white)
 ![Express](https://img.shields.io/badge/Express-5-000000?style=for-the-badge&logo=express&logoColor=white)
@@ -13,28 +30,48 @@
 ![EJS](https://img.shields.io/badge/Views-EJS-B4CA65?style=for-the-badge)
 ![JWT](https://img.shields.io/badge/Auth-JWT-000000?style=for-the-badge&logo=jsonwebtokens&logoColor=white)
 ![Status](https://img.shields.io/badge/status-protótipo_funcional-blue?style=for-the-badge)
+![Versão](https://img.shields.io/badge/Versão-v1.0.0-blue?style=for-the-badge)
+![Licença](https://img.shields.io/badge/Licença-MIT-007ec6?style=for-the-badge&logo=opensourceinitiative&logoColor=white)
 
-## 📚 Índice
-- [Sobre o Projeto](#-sobre-o-projeto)
-- [Funcionalidades Principais](#-funcionalidades-principais)
-- [Regras de Negócio](#-regras-de-negócio)
-- [Status dos Pedidos](#-status-dos-pedidos)
-- [Tecnologias Utilizadas](#-tecnologias-utilizadas)
-- [Arquitetura](#-arquitetura)
-- [Instalação e Execução](#-instalação-e-execução)
-  - [Variáveis de Ambiente](#-variáveis-de-ambiente)
-  - [Instalação de Dependências](#-instalação-de-dependências)
-  - [Inicialização do Banco de Dados](#-inicialização-do-banco-de-dados-mongodb)
-  - [Como Executar](#-como-executar-a-aplicação)
-- [Estrutura de Pastas](#-estrutura-de-pastas)
-- [Modelos UML](#-modelos-uml)
-- [Demonstração](#-demonstração)
-- [Funcionalidades implementadas e pendências](#-funcionalidades-implementadas-e-pendências)
-- [Documentações utilizadas](#-documentações-utilizadas)
-- [Autores](#-autores)
-- [Licença](#-licença)
+---
 
-## 📝 Sobre o Projeto
+## Índice
+- [Links Úteis](#links-úteis)
+- [Sobre o Projeto](#sobre-o-projeto)
+- [Funcionalidades Principais](#funcionalidades-principais)
+- [Regras de Negócio](#regras-de-negócio)
+- [Status dos Pedidos](#status-dos-pedidos)
+- [Tecnologias Utilizadas](#tecnologias-utilizadas)
+- [Arquitetura](#arquitetura)
+- [Instalação e Execução](#instalação-e-execução)
+  - [Variáveis de Ambiente](#variáveis-de-ambiente)
+  - [Instalação de Dependências](#instalação-de-dependências)
+  - [Inicialização do Banco de Dados](#inicialização-do-banco-de-dados-mongodb)
+  - [Como Executar](#como-executar-a-aplicação)
+- [Deploy](#deploy)
+- [Estrutura de Pastas](#estrutura-de-pastas)
+- [Modelos UML](#modelos-uml)
+- [Demonstração](#demonstração)
+- [Testes](#testes)
+- [Funcionalidades implementadas e pendências](#funcionalidades-implementadas-e-pendências)
+- [Documentações utilizadas](#documentações-utilizadas)
+- [Autores](#autores)
+- [Contribuição](#contribuição)
+- [Agradecimentos](#agradecimentos)
+- [Licença](#licença)
+
+---
+
+## Links Úteis
+* **Repositório:** [github.com/joseulianadev/alugacar](https://github.com/joseulianadev/alugacar)
+  > **Descrição:** Código-fonte completo, diagramas UML e prints do sistema.
+* **Demo Online:** ainda não publicada. O sistema roda localmente (veja [Instalação e Execução](#instalação-e-execução)) e a seção [Deploy](#deploy) explica como publicar.
+* **Documentação:** [Modelos UML](docs/uml) e [evolução dos diagramas](docs/uml/EVOLUCAO.md)
+  > **Descrição:** Casos de uso, histórias de usuário e diagramas de classes, pacotes e componentes.
+
+---
+
+## Sobre o Projeto
 
 Locadoras e bancos precisam analisar a situação financeira de quem pede um carro alugado antes de liberar o contrato. O **AlugaCar** organiza esse fluxo em um único sistema web:
 
@@ -45,7 +82,7 @@ Locadoras e bancos precisam analisar a situação financeira de quem pede um car
 
 O projeto foi desenvolvido para a disciplina de Desenvolvimento e Integração de Aplicações Web, seguindo arquitetura **MVC** com **Node.js** e **MongoDB**.
 
-## ✨ Funcionalidades Principais
+## Funcionalidades Principais
 
 - **Autenticação com JWT:** login com e-mail e senha (hash bcrypt). O token JWT fica em um cookie `httpOnly`.
 - **Perfis de acesso:** Cliente e Agente (Empresa ou Banco). Cada rota verifica o perfil.
@@ -58,7 +95,7 @@ O projeto foi desenvolvido para a disciplina de Desenvolvimento e Integração d
 - **Contrato de crédito:** bancos concedem, editam e excluem contratos (com cálculo da parcela estimada).
 - **Painel inicial** diferente para cliente e agente.
 
-## 📏 Regras de Negócio
+## Regras de Negócio
 
 | Regra | Onde está no código |
 |---|---|
@@ -77,7 +114,7 @@ Regras adicionais definidas pelo grupo:
 - Ao cancelar um pedido com contrato de crédito, o contrato também fica *CANCELADO*.
 - Não é possível excluir automóveis usados em pedidos, nem clientes/agentes com histórico ativo.
 
-## 🔄 Status dos Pedidos
+## Status dos Pedidos
 
 | Status | Significado |
 |---|---|
@@ -90,13 +127,13 @@ Regras adicionais definidas pelo grupo:
 Dados mínimos definidos para o **Agente**: nome/razão social, CNPJ (14 dígitos, único), endereço, telefone (opcional) e tipo (`EMPRESA` ou `BANCO`).
 Dados do **Contrato de crédito**: pedido, banco, valor financiado, prazo em meses (1 a 120), taxa de juros mensal, situação (`ATIVO`, `QUITADO`, `CANCELADO`) e data de concessão.
 
-## 🛠 Tecnologias Utilizadas
+## Tecnologias Utilizadas
 
-### 💻 Front-end
+### Front-end
 - **Views renderizadas no servidor:** EJS (Embedded JavaScript Templates)
 - **Estilização:** CSS puro (`public/css/estilo.css`)
 
-### 🖥 Back-end
+### Back-end
 - **Runtime:** Node.js 24
 - **Framework:** Express 5
 - **Banco de Dados:** MongoDB (local ou MongoDB Atlas)
@@ -104,7 +141,12 @@ Dados do **Contrato de crédito**: pedido, banco, valor financiado, prazo em mes
 - **Autenticação:** jsonwebtoken (JWT) + cookie-parser + bcryptjs (hash de senhas)
 - **Configuração:** dotenv
 
-## 🏗 Arquitetura
+### Infraestrutura & DevOps
+- **Banco na nuvem:** MongoDB Atlas (cluster gratuito M0, AWS São Paulo)
+- **Versionamento:** Git e GitHub
+- **Ambiente local:** `node --watch` para recarregar o servidor ao salvar (`npm run dev`)
+
+## Arquitetura
 
 O sistema segue o padrão **MVC (Model-View-Controller)**:
 
@@ -124,14 +166,14 @@ O sistema segue o padrão **MVC (Model-View-Controller)**:
 
 Diagramas completos em [`docs/uml`](docs/uml).
 
-## 🔧 Instalação e Execução
+## Instalação e Execução
 
 ### Pré-requisitos
 - Node.js 20 ou superior (testado com 24)
 - npm
 - MongoDB: local (Community Server) **ou** um cluster gratuito no MongoDB Atlas
 
-### 🔑 Variáveis de Ambiente
+### Variáveis de Ambiente
 
 Copie `.env.example` para `.env` e preencha:
 
@@ -141,7 +183,7 @@ Copie `.env.example` para `.env` e preencha:
 | `MONGODB_URI` | String de conexão do MongoDB | `mongodb://127.0.0.1:27017/alugacar` ou `mongodb+srv://usuario:senha@cluster.mongodb.net/alugacar` |
 | `JWT_SECRET` | Chave secreta usada para assinar os tokens JWT | um texto longo e aleatório |
 
-### 📦 Instalação de Dependências
+### Instalação de Dependências
 
 ```bash
 git clone <url-do-repositorio>
@@ -149,7 +191,7 @@ cd <pasta-do-projeto>
 npm install
 ```
 
-### 💾 Inicialização do Banco de Dados (MongoDB)
+### Inicialização do Banco de Dados (MongoDB)
 
 O MongoDB cria o banco e as coleções sozinho na primeira gravação. Para carregar **dados de exemplo**:
 
@@ -157,7 +199,7 @@ O MongoDB cria o banco e as coleções sozinho na primeira gravação. Para carr
 npm run seed
 ```
 
-> ⚠️ O seed **apaga** os dados atuais das coleções do sistema antes de inserir os exemplos.
+> O seed **apaga** os dados atuais das coleções do sistema antes de inserir os exemplos.
 
 Usuários criados pelo seed (senha **`123456`** para todos):
 
@@ -168,7 +210,7 @@ Usuários criados pelo seed (senha **`123456`** para todos):
 | Agente – Empresa | `locadora@email.com` |
 | Agente – Banco | `banco@email.com` |
 
-### ⚡ Como Executar a Aplicação
+### Como Executar a Aplicação
 
 ```bash
 npm start      # modo normal
@@ -177,7 +219,21 @@ npm run dev    # reinicia sozinho ao salvar arquivos (node --watch)
 
 Acesse **http://localhost:3000**.
 
-## 📂 Estrutura de Pastas
+## Deploy
+
+O projeto ainda não está publicado, mas pode ser hospedado em qualquer serviço que rode Node.js (por exemplo Render ou Railway), usando o MongoDB Atlas como banco.
+
+1. **Banco de dados:** no MongoDB Atlas, crie o usuário do banco e, em *Network Access*, libere o IP do servidor (ou `0.0.0.0/0`, que libera qualquer IP).
+2. **Serviço web:** crie um serviço Node.js apontando para este repositório.
+   - *Build command:* `npm install`
+   - *Start command:* `npm start`
+3. **Variáveis de ambiente:** cadastre no painel do provedor as mesmas variáveis do `.env`.
+
+> **Variáveis cruciais:** `MONGODB_URI` (string de conexão do Atlas) e `JWT_SECRET` (texto longo e aleatório). A `PORT` normalmente é definida pelo próprio provedor.
+
+4. **Dados iniciais (opcional):** rode `npm run seed` uma vez, apontando para o banco de produção, para criar os usuários de exemplo.
+
+## Estrutura de Pastas
 
 ```
 .
@@ -201,7 +257,7 @@ Acesse **http://localhost:3000**.
     └── utils/                 # erros, formatação, leitura de formulários
 ```
 
-## 📐 Modelos UML
+## Modelos UML
 
 | Diagrama | Arquivo |
 |---|---|
@@ -215,9 +271,9 @@ Os diagramas estão em **Mermaid**, que o GitHub mostra como imagem automaticame
 
 **Evolução dos modelos:** a primeira versão dos diagramas está em [docs/uml/historico](docs/uml/historico), e a comparação com a versão final, com o motivo de cada mudança, está em [docs/uml/EVOLUCAO.md](docs/uml/EVOLUCAO.md).
 
-## 🎥 Demonstração
+## Demonstração
 
-### 🌐 Aplicação Web
+### Aplicação Web
 
 Fluxo principal para demonstrar:
 1. Entrar como **ana@email.com** → criar um pedido → ver o status *Em análise*.
@@ -237,7 +293,24 @@ Fluxo principal para demonstrar:
 | **Pedido aprovado**<br>![Pedido aprovado](docs/img/09-pedido-aprovado.png) | **Contrato de crédito (banco)**<br>![Contrato de crédito](docs/img/10-contrato-credito.png) |
 | **Contrato em execução, com avaliação, contrato e histórico**<br>![Contrato em execução](docs/img/11-contrato-em-execucao.png) | **Regra de perfil: cliente tentando listar clientes**<br>![Acesso negado](docs/img/12-acesso-negado.png) |
 
-## ✅ Funcionalidades implementadas e pendências
+## Testes
+
+O projeto **não tem testes automatizados** no repositório. Para conferir as regras, use este roteiro de **testes manuais de ponta a ponta**, com os dados do `npm run seed`:
+
+| # | Cenário | Resultado esperado |
+|---|---|---|
+| 1 | Acessar qualquer página sem login | Redireciona para `/login` |
+| 2 | Cliente cria um pedido | Pedido aparece como *Em análise* |
+| 3 | Cliente tenta abrir pedido de outro cliente | Acesso negado |
+| 4 | Cliente tenta avaliar um pedido | Acesso negado (só agentes avaliam) |
+| 5 | Agente aprova o pedido com observação | Status *Aprovado* e avaliação registrada com o nome do agente |
+| 6 | Agente do tipo **Empresa** tenta conceder contrato de crédito | Bloqueado (só bancos concedem) |
+| 7 | Banco concede contrato de crédito | Contrato *ATIVO* com parcela estimada |
+| 8 | Cliente confirma o pedido aprovado | Status *Contrato em execução* |
+| 9 | Cliente cancela um pedido e o agente tenta avaliá-lo | Avaliação bloqueada |
+| 10 | Cliente tenta cadastrar 4 vínculos empregatícios | Erro de validação (máximo 3) |
+
+## Funcionalidades implementadas e pendências
 
 **Implementado:** autenticação JWT com perfis, CRUD de clientes, agentes, automóveis e contratos de crédito, pedidos (criar, consultar, editar, cancelar, confirmar), avaliação financeira, histórico de status, todas as regras de negócio mínimas e dados de exemplo.
 
@@ -247,7 +320,7 @@ Fluxo principal para demonstrar:
 - O sistema não verifica conflito de datas (o mesmo carro em dois pedidos no mesmo período).
 - Não há testes automatizados.
 
-## 🔗 Documentações utilizadas
+## Documentações utilizadas
 
 - [Express 5](https://expressjs.com/)
 - [Mongoose](https://mongoosejs.com/docs/)
@@ -256,12 +329,26 @@ Fluxo principal para demonstrar:
 - [bcryptjs](https://github.com/dcodeIO/bcrypt.js)
 - [Mermaid](https://mermaid.js.org/)
 
-## 👥 Autores
+## Autores
 
 | Nome | GitHub |
 |---|---|
 | Jose Uliana | [@joseulianadev](https://github.com/joseulianadev) |
 
-## 📄 Licença
+## Contribuição
 
-Projeto acadêmico, distribuído sob a licença MIT.
+1. Faça um `fork` do projeto.
+2. Crie uma branch para sua alteração (`git checkout -b feature/minha-feature`).
+3. Faça o commit (`git commit -m 'feat: adiciona funcionalidade X'`), de preferência seguindo o padrão [Conventional Commits](https://www.conventionalcommits.org/pt-br/v1.0.0/).
+4. Envie a branch (`git push origin feature/minha-feature`).
+5. Abra um **Pull Request**.
+
+## Agradecimentos
+
+* [**Prof. Rommel Vieira Carneiro**](https://github.com/rommelcarneiro), pelos ensinamentos da disciplina de Desenvolvimento e Integração de Aplicações Web.
+* [**Template de README**](https://github.com/joaopauloaramuni/desenvolvimento-e-integracao-de-aplicacoes-web/blob/main/TEMPLATES/template_README.md), usado como base para esta documentação.
+* Documentações oficiais do **Express**, **Mongoose** e **EJS**, usadas como referência durante todo o desenvolvimento.
+
+## Licença
+
+Projeto acadêmico, distribuído sob a **[Licença MIT](LICENSE)**.

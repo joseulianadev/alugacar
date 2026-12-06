@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-label="Logo AlugaCar">
+  <rect width="240" height="240" rx="48" fill="#1e3a8a"/>
+  <!-- carro -->
+  <path d="M52 132 L68 98 Q73 88 84 88 L156 88 Q167 88 172 98 L188 132 Q196 134 196 144 L196 160 Q196 166 190 166 L50 166 Q44 166 44 160 L44 144 Q44 134 52 132 Z" fill="#f8fafc"/>
+  <path d="M74 128 L84 104 Q86 100 91 100 L117 100 L117 128 Z" fill="#93c5fd"/>
+  <path d="M125 128 L125 100 L149 100 Q154 100 156 104 L166 128 Z" fill="#93c5fd"/>
+  <circle cx="82" cy="166" r="17" fill="#0f172a"/>
+  <circle cx="82" cy="166" r="7" fill="#cbd5e1"/>
+  <circle cx="158" cy="166" r="17" fill="#0f172a"/>
+  <circle cx="158" cy="166" r="7" fill="#cbd5e1"/>
+  <!-- chave -->
+  <circle cx="186" cy="62" r="18" fill="none" stroke="#facc15" stroke-width="7"/>
+  <path d="M172 74 L140 106 M150 96 L158 104 M144 102 L150 108" stroke="#facc15" stroke-width="7" stroke-linecap="round"/>
+  <text x="120" y="214" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" fill="#f8fafc" text-anchor="middle">AlugaCar</text>
+</svg>
