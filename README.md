@@ -1,5 +1,3 @@
----
-
 # AlugaCar – Sistema Web de Aluguel de Automóveis
 
 > [!NOTE]
